@@ -1,4 +1,4 @@
-# FEDORA 45 DEVELOPMENT, NVIDIA/CUDA, PODMAN & KVM/VFIO SETUP GUIDE
+# FEDORA 45 DEVELOPMENT, NVIDIA/CUDA SETUP GUIDE
 
 1. SYSTEM UPDATE
 --------------------------------------------------------------------------------
