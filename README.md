@@ -87,7 +87,7 @@ Verify:
 
 6. MISE
 --------------------------------------------------------------------------------
-````
+```
 curl https://mise.run | sh
 echo 'eval "$(~/.local/bin/mise activate bash)"' >> ~/.bashrc
 ```
