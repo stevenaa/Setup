@@ -2,38 +2,41 @@
 
 1. SYSTEM UPDATE
 --------------------------------------------------------------------------------
+```
 sudo dnf upgrade --refresh
 sudo reboot
 
 Verify:
   cat /etc/fedora-release
   uname -r
-
+```
 
 2. CORE BUILD TOOLS & CLI ESSENTIALS
 --------------------------------------------------------------------------------
+```
 sudo dnf group install development-tools
 sudo dnf install git gh curl wget htop neovim ripgrep fd-find bat unzip p7zip p7zip-plugins cmake
 
 Verify:
   gcc --version
   git --version
-
+```
 
 3. GIT & GITHUB CLI
 --------------------------------------------------------------------------------
+```
 git config --global user.name "Your Name"
 git config --global user.email "you@example.com"
 git config --global init.defaultBranch main
-ssh-keygen -t ed25519 -C "you@example.com"
 gh auth login
 
 Verify:
   gh auth status
-
+```
 
 4. REPOSITORIES (FLATHUB & RPM FUSION)
 --------------------------------------------------------------------------------
+```
 sudo flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
 
 sudo dnf install \
@@ -43,10 +46,11 @@ sudo dnf install \
 Verify:
   flatpak remotes
   dnf repolist
-
+```
 
 5. NVIDIA DRIVERS & CUDA TOOLKIT
 --------------------------------------------------------------------------------
+```
 (Note: Secure Boot must be disabled, OR enroll an akmods MOK key first via
  mokutil --import /etc/pki/akmods/certs/public_key.der after running kmodgenca -a.)
 
@@ -79,26 +83,31 @@ Verify:
 
 (If nvcc complains about a newer GCC on Fedora 45, pass:
  -allow-unsupported-compiler or export NVCC_PREPEND_FLAGS="-allow-unsupported-compiler")
-
+```
 
 6. MISE
 --------------------------------------------------------------------------------
+````
 curl https://mise.run | sh
 echo 'eval "$(~/.local/bin/mise activate bash)"' >> ~/.bashrc
-
+```
 
 7. UV
 --------------------------------------------------------------------------------
+```
 curl -LsSf https://astral.sh/uv/install.sh | sh
-
+```
 
 8. RUST
 --------------------------------------------------------------------------------
+```
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-
+```
 
 9. CODE
 --------------------------------------------------------------------------------
+```
 sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc
 sudo sh -c 'echo -e "[code]\nname=Visual Studio Code\nbaseurl=https://packages.microsoft.com/yumrepos/vscode\nenabled=1\ngpgcheck=1\ngpgkey=https://packages.microsoft.com/keys/microsoft.asc" > /etc/yum.repos.d/vscode.repo'
 sudo dnf install code
+```
